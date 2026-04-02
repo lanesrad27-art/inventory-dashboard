@@ -241,7 +241,7 @@ elif page == "📋 Data Barang":
         lambda x: f"Rp {int(x):,}")
 
     st.dataframe(
-        df_display.style.applymap(color_status, subset=["status"]),
+        df_display.style.map(color_status, subset=["status"]),
         use_container_width=True,
         height=450,
         hide_index=True,
