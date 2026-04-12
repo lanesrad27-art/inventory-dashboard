@@ -11,6 +11,16 @@ from database import get_engine, load_stock_status
 
 st.set_page_config(page_title="Kelola Data Barang", page_icon="⚙️", layout="wide")
 
+# ── Proteksi login ──
+if not st.session_state.get("logged_in", False):
+    st.error("🔒 Halaman ini membutuhkan login.")
+    st.page_link("app.py", label="Kembali ke halaman login", icon="🏠")
+    st.stop()
+
+# ── Cek role ──
+_user     = st.session_state.get("user", {})
+_is_admin = _user.get("role") == "admin"
+
 # ══════════════════════════════════════════════════════════════════
 #  SOLUSI A — st.data_editor: update angka langsung di tabel
 #  Gunakan ini di halaman manapun untuk edit kolom numerik cepat.
@@ -175,6 +185,10 @@ def deactivate_product(product_id: int) -> bool:
 # ──────────────────────────────────────────
 st.title("⚙️ Kelola Data Barang")
 st.caption("Edit nama, angka, kategori, supplier — semua bisa diubah langsung dari sini.")
+
+if not _is_admin:
+    st.warning("⚠️ Hanya Admin yang bisa mengedit data barang. Kamu login sebagai **Viewer**.")
+    st.stop()
 
 tab_edit, tab_angka, tab_tambah = st.tabs([
     "✏️ Edit Data Lengkap",

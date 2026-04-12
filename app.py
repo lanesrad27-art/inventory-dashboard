@@ -158,14 +158,8 @@ if not st.session_state.logged_in:
                 st.error("Username atau password salah!")
 
     with col_info:
-        st.info("""
-        **Akun default:**
-        - Username: `admin`
-        - Password: `admin123`
-
-        Ganti password setelah login pertama.
-        """)
         st.success("✅ Database: PostgreSQL (Supabase)")
+        st.caption("Hubungi administrator jika lupa password.")
     st.stop()
 
 

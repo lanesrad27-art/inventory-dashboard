@@ -17,6 +17,16 @@ st.set_page_config(
     layout="wide",
 )
 
+# ── Proteksi login ──
+if not st.session_state.get("logged_in", False):
+    st.error("🔒 Halaman ini membutuhkan login.")
+    st.page_link("app.py", label="Kembali ke halaman login", icon="🏠")
+    st.stop()
+
+# ── Cek role ──
+_user     = st.session_state.get("user", {})
+_is_admin = _user.get("role") == "admin"
+
 st.title("🔗 Sinkronisasi Forecast ke Inventory")
 st.caption(
     "Ambil hasil forecast terbaru dari PPIC Forecasting System "
